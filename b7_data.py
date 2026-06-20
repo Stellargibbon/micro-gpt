@@ -28,18 +28,26 @@ class CharDataset(Dataset):
         # 2. Create char2int and int2char dicts
         # 3. Encode text as 1D tensor of ints (dtype=torch.long)
         # 4. Store block_size
-        pass
+        chars = sorted(set(text))                 # local: scaffolding to build the dicts
+        self.vocab_size = len(chars)              # survives: harness reads dataset.vocab_size
+        self.int2char = {i: char for i, char in enumerate(chars)}   # survives: harness decodes with it
+        char2int = {char: i for i, char in self.int2char.items()}   # local: only used right here
+        self.data = torch.tensor([char2int[char] for char in text], dtype=torch.long)  # survives: tensor, harness reads dataset.data
+        self.block_size = block_size              # survives: both methods below need it
 
     def __len__(self):
         # Return number of valid chunks: len(data) - block_size
-        pass
+        return len(self.data) - self.block_size
 
     def __getitem__(self, idx):
         # 1. Slice chunk = data[idx : idx + block_size + 1]
         # 2. input = chunk[:-1]  (all but last)
         # 3. target = chunk[1:]  (all but first)
         # 4. Return input, target
-        pass
+        chunk = self.data[idx : idx + self.block_size + 1]
+        input_ids = chunk[:-1]
+        target_ids = chunk[1:]
+        return input_ids, target_ids
 
 
 # ==========================================================================
