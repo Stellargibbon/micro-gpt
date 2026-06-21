@@ -169,36 +169,62 @@ training loop resumes automatically if the config matches, and starts fresh
 
 ---
 
-## Hyperparameter intuitions (untested — next on the bench)
+## Hyperparameter sweep — measured results
 
-Honest disclaimer: we did **not** run clean experiments on these knobs this
-round. The only controlled comparison we own is *data* (corpus 1ep 1.34 beat
-single-book 3ep 1.42, everything else held constant). The d_model 64→128 runs
-we did were **both leaking** (pre-mask, loss 0.06 and 0.01) so they measure
-nothing real, and batch/block changed alongside the data and mish-mashed with
-the fix — all confounded. So the table below is *theory to test*, not results
-we measured.
+A controlled one-knob-at-a-time sweep (`sweep.py`) on the fixed-mask model.
+Every run: **4000 steps, fixed seed 0**, all hyperparameters held constant
+except the one being tested. Same steps + same seed means the only variable is
+the knob — an honest A/B. Fixed step budget (not full epochs) keeps runs
+comparable and short (~30-160s each on the RTX 3070).
 
-| Knob | What it controls | Expected effect of increasing it | What to watch for |
-|------|------------------|----------------------------------|-------------------|
-| `BLOCK_SIZE` | Context length — how many past chars each position can attend to | Longer-range coherence; better at remembering earlier context | Cost grows ~O(T²) in attention; slower, more VRAM |
-| `D_MODEL` | Model width / capacity per token | Can represent more patterns; lower achievable loss | Too big on small data → overfit (train loss drops, samples go stale/verbatim) |
-| `NUM_LAYERS` | Depth — how many times the sequence is re-mixed | More abstract / compositional features | Harder to train; diminishing returns at tiny scale |
-| `NUM_HEADS` | Parallel attention subspaces | Different heads specialize (syntax vs long-range) | Must divide d_model evenly; too many → each head too thin |
-| `BATCH_SIZE` | Samples per gradient step | Smoother gradients, faster epochs (better GPU use) | Too large → fewer updates/epoch, may need higher LR; VRAM bound |
-| `LEARNING_RATE` | Step size of each update | Faster convergence | Too high → loss diverges/NaN; too low → crawls |
-| `EPOCHS` | Passes over the data | More fitting | Past a point: overfit, not learning (watch a val split) |
+Metric is `avg_last100` (mean loss over the final 100 steps — less noisy than a
+single final-step value). Lower is better.
 
-### The clean experiment to run next session
+| Knob | 64 | 128 | 256 | Loss span | tok/s (64 → 256) |
+|------|------|------|------|-----------|------------------|
+| **d_model** | 1.947 | 1.640 | **1.448** | **0.50** | 1.32M → 0.56M |
+| **batch** | 1.698 | 1.640 | **1.594** | 0.11 | 0.93M → 1.07M |
+| **block** | 1.671 | 1.640 | 1.631 | 0.04 | 1.00M → 0.81M |
 
-Change **one knob at a time** on the fixed-mask corpus model, hold everything
-else, log each result:
+(128 is the shared baseline across all three rows.)
 
-1. `D_MODEL`: 64 → 128 → 256 (capacity vs overfit)
-2. `BLOCK_SIZE`: 64 → 128 → 256 (context vs cost)
-3. `BATCH_SIZE`: 64 → 128 → 256 (stability/speed vs updates)
+### What we learned (and what got falsified)
 
-Then this section gets replaced with a table of numbers we actually measured.
+**Capacity (d_model) is the dominant lever — by far.** Widening 64→256 cut loss
+by 0.50, more than 4× the effect of any other knob, and monotonically (no
+overfit yet on 8M chars). But it's the most expensive: throughput more than
+halved (1.32M → 0.56M tok/s) because every token does more work.
+
+**Batch size is a near-free win at this scale.** Bigger batch gave *both* lower
+loss (more tokens seen in a fixed step budget) *and* higher throughput (big
+batches use the GPU better). 256 was best on both axes.
+
+**Context length (block) barely mattered — this falsified our intuition.** We
+expected longer context to help meaningfully. It didn't: 64→256 moved loss only
+0.04 while throughput dropped 20% (the O(T²) attention cost is real and shows up
+in tok/s). At char-level on this data, context past 128 buys almost nothing.
+
+**Ranking for this model + data:** `d_model >> batch > block`. If you have a
+compute budget to spend, spend it on width first, batch second, and don't waste
+it on context length.
+
+### Reproduce
+
+```bash
+m run sweep.py --baseline                 # the control (all defaults)
+m run sweep.py --knob d_model --value 256  # vary one knob
+# ... results append to logs/sweep.csv
+column -s, -t logs/sweep.csv               # view the table
+```
+
+### Caveats (honest limits of this sweep)
+
+- Fixed 4000-step budget, not converged. These are *early-training* slopes, not
+  final losses — a knob that helps early could plateau differently. Good enough
+  to rank the levers, not to claim final numbers.
+- Single seed. No error bars; small differences (especially block's 0.04) could
+  be noise. d_model's 0.50 gap is far too large to be noise.
+- One model scale (2 layers). The ranking could shift at larger depth/width.
 
 ---
 
