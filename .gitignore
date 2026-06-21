@@ -13,6 +13,7 @@ data/*.txt
 # personal strategy/learning notes — local only, not public
 BUILD_MAP.md
 OPTIMIZATION_BACKLOG.md
+SWEEP_PLAN.md
 
 # training safety marker — never commit an armed state
 ARMED

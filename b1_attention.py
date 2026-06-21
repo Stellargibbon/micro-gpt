@@ -2,7 +2,7 @@
 b1_attention.py — Brick 1 of the keystone. CLOSED-BOOK REBUILD.
 
 RULE: I type the SelfAttention class from my head. Syntax lookup allowed,
-no peeking at 10_simple_attention.py or 11_self_attention.py.
+no peeking at my earlier scratch implementations of attention.
 
 The scaffold below (imports, test harness, shape checks) is set up for me.
 My job: fill in the class body. The test at the bottom tells me if it works.

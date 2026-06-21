@@ -40,7 +40,8 @@ epoch 1 | loss 0.0120
 epoch 2 | loss 0.0166
 ```
 
-A loss of 0.012 on character-level text is impossible for a 1M-parameter model.
+A loss of 0.012 on character-level text is impossible for a model this small
+(~0.43M parameters).
 Real learning doesn't do that. Something was wrong.
 
 The proof was in generation. Seeded with `"to be"`, the model produced:
@@ -155,7 +156,7 @@ model further than more passes over the same small book. Data beat epochs.
 | Attention heads | 4 |
 | Layers | 2 |
 | Learning rate | 3e-4 (Adam) |
-| Parameters | ~1.07M |
+| Parameters | ~430K (429,696 at vocab 128) |
 | Hardware | 1× RTX 3070 (8GB), WSL2 |
 
 ### Checkpoints
@@ -183,7 +184,7 @@ single final-step value). Lower is better.
 | Knob | 64 | 128 | 256 | Loss span | tok/s (64 → 256) |
 |------|------|------|------|-----------|------------------|
 | **d_model** | 1.947 | 1.640 | **1.448** | **0.50** | 1.32M → 0.56M |
-| **batch** | 1.698 | 1.640 | **1.594** | 0.11 | 0.93M → 1.07M |
+| **batch** | 1.698 | 1.640 | **1.594** | 0.10 | 0.93M → 1.07M |
 | **block** | 1.671 | 1.640 | 1.631 | 0.04 | 1.00M → 0.81M |
 
 (128 is the shared baseline across all three rows.)
@@ -224,8 +225,8 @@ is the one knob to leave alone.
 ### Reproduce
 
 ```bash
-m run sweep.py --baseline                 # the control (all defaults)
-m run sweep.py --knob d_model --value 256  # vary one knob
+python sweep.py --baseline                 # the control (all defaults)
+python sweep.py --knob d_model --value 256  # vary one knob
 # ... results append to logs/sweep.csv
 column -s, -t logs/sweep.csv               # view the table
 ```
@@ -240,6 +241,24 @@ column -s, -t logs/sweep.csv               # view the table
 - One model scale (2 layers). The ranking could shift at larger depth/width.
 
 ---
+
+## Setup
+
+```bash
+git clone https://github.com/Stellargibbon/micro-gpt.git
+cd micro-gpt
+
+# create + activate a virtual environment
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+
+# install PyTorch (see requirements.txt for the CUDA-build note)
+pip install -r requirements.txt
+```
+
+All commands below assume this venv is active (so `python` resolves to
+`.venv/bin/python`). A CUDA GPU is optional — the code falls back to CPU,
+just slower.
 
 ## Running it
 

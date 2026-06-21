@@ -96,7 +96,7 @@ class MultiHeadAttention(nn.Module):
 
 # ==========================================================================
 # TEST HARNESS — written by Hermes Agent. Just run it; it tells you if it works.
-#   .venv/bin/python multihead_attention.py
+#   .venv/bin/python b2_multihead_attention.py
 # ==========================================================================
 if __name__ == "__main__":
     torch.manual_seed(0)

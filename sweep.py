@@ -1,7 +1,7 @@
 """
 sweep.py — controlled one-knob-at-a-time hyperparameter sweep.
 
-Designed for between-Siege-round chunks: each run is a FIXED step budget
+Designed for short between-task chunks: each run is a FIXED step budget
 (~1-2 min), not a full epoch, so every run takes about the same wall-time and
 the ONLY thing that varies is the one knob you're testing. Fixed seed =
 reproducible = the comparison is honest.
@@ -9,11 +9,11 @@ reproducible = the comparison is honest.
 Reuses the keystone bricks (b6 GPT, b7 CharDataset). Does NOT touch b8/b9 and
 does NOT save weights — we only care about the loss number and throughput.
 
-Usage:
-    m run sweep.py --knob d_model --value 256
-    m run sweep.py --knob block   --value 64
-    m run sweep.py --knob batch   --value 256
-    m run sweep.py --baseline                 # the control run (all defaults)
+Usage (with the venv active — see README Setup):
+    python sweep.py --knob d_model --value 256
+    python sweep.py --knob block   --value 64
+    python sweep.py --knob batch   --value 256
+    python sweep.py --baseline                 # the control run (all defaults)
 
 Results append one line to logs/sweep.csv:
     timestamp, knob, value, steps, final_loss, avg_last100, tokens_per_sec, wall_s
