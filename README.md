@@ -169,6 +169,39 @@ training loop resumes automatically if the config matches, and starts fresh
 
 ---
 
+## Hyperparameter intuitions (untested — next on the bench)
+
+Honest disclaimer: we did **not** run clean experiments on these knobs this
+round. The only controlled comparison we own is *data* (corpus 1ep 1.34 beat
+single-book 3ep 1.42, everything else held constant). The d_model 64→128 runs
+we did were **both leaking** (pre-mask, loss 0.06 and 0.01) so they measure
+nothing real, and batch/block changed alongside the data and mish-mashed with
+the fix — all confounded. So the table below is *theory to test*, not results
+we measured.
+
+| Knob | What it controls | Expected effect of increasing it | What to watch for |
+|------|------------------|----------------------------------|-------------------|
+| `BLOCK_SIZE` | Context length — how many past chars each position can attend to | Longer-range coherence; better at remembering earlier context | Cost grows ~O(T²) in attention; slower, more VRAM |
+| `D_MODEL` | Model width / capacity per token | Can represent more patterns; lower achievable loss | Too big on small data → overfit (train loss drops, samples go stale/verbatim) |
+| `NUM_LAYERS` | Depth — how many times the sequence is re-mixed | More abstract / compositional features | Harder to train; diminishing returns at tiny scale |
+| `NUM_HEADS` | Parallel attention subspaces | Different heads specialize (syntax vs long-range) | Must divide d_model evenly; too many → each head too thin |
+| `BATCH_SIZE` | Samples per gradient step | Smoother gradients, faster epochs (better GPU use) | Too large → fewer updates/epoch, may need higher LR; VRAM bound |
+| `LEARNING_RATE` | Step size of each update | Faster convergence | Too high → loss diverges/NaN; too low → crawls |
+| `EPOCHS` | Passes over the data | More fitting | Past a point: overfit, not learning (watch a val split) |
+
+### The clean experiment to run next session
+
+Change **one knob at a time** on the fixed-mask corpus model, hold everything
+else, log each result:
+
+1. `D_MODEL`: 64 → 128 → 256 (capacity vs overfit)
+2. `BLOCK_SIZE`: 64 → 128 → 256 (context vs cost)
+3. `BATCH_SIZE`: 64 → 128 → 256 (stability/speed vs updates)
+
+Then this section gets replaced with a table of numbers we actually measured.
+
+---
+
 ## Running it
 
 ```bash
