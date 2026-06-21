@@ -31,8 +31,8 @@ class CharDataset(Dataset):
         chars = sorted(set(text))                 # local: scaffolding to build the dicts
         self.vocab_size = len(chars)              # survives: harness reads dataset.vocab_size
         self.int2char = {i: char for i, char in enumerate(chars)}   # survives: harness decodes with it
-        char2int = {char: i for i, char in self.int2char.items()}   # local: only used right here
-        self.data = torch.tensor([char2int[char] for char in text], dtype=torch.long)  # survives: tensor, harness reads dataset.data
+        self.char2int = {char: i for i, char in self.int2char.items()}  # promoted: b9 encode needs it
+        self.data = torch.tensor([self.char2int[char] for char in text], dtype=torch.long)  # survives: tensor, harness reads dataset.data
         self.block_size = block_size              # survives: both methods below need it
 
     def __len__(self):

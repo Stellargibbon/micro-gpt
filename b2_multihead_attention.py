@@ -67,7 +67,20 @@ class MultiHeadAttention(nn.Module):
         
         # 5. Scale
         scores = scores / (self.d_head ** 0.5)
-        
+
+        # === CAUSAL MASK (the rep — you fill these two blanks) ===
+        # position t must attend only to positions 0..t. block the future.
+        # shape of mask: [T, T].  1 = allowed (lower triangle), 0 = blocked (strict upper)
+        # hints you may reach for: torch.tril, torch.ones — register a buffer, or build per-call from T
+        # then push blocked entries of `scores` to -inf BEFORE softmax so they get zeroed out
+        # (masked_fill takes the mask + a fill value)
+
+        mask = torch.tril(torch.ones(T, T, device=x.device))
+        # (broadcasting handles the [B, num_heads, T, T] scores — mask is [T,T], broadcasts to last 2 dims)
+        scores = scores.masked_fill(mask == 0, float("-inf"))
+
+        # === end rep ===
+
         # 6. Softmax
         weights = F.softmax(scores, dim=-1)
         

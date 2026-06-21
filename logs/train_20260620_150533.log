@@ -1,0 +1,14 @@
+[armed] green light received
+
+[start] 15:05:34  config={'block_size': 128, 'd_model': 128, 'num_heads': 4, 'num_layers': 2}  epochs=3
+Training on: cuda
+
+vocab=100  chunks=1218867  batch=128  epochs=3
+
+[fresh] no checkpoint, starting from scratch
+
+epoch   0 | loss 1.5353
+epoch   1 | loss 1.4579
+epoch   2 | loss 1.4219
+
+[done] 15:12:51  elapsed 437.1s  (7.29 min)

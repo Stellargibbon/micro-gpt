@@ -1,0 +1,12 @@
+[start] 13:07:33  config={'block_size': 128, 'd_model': 128, 'num_heads': 4, 'num_layers': 2}  epochs=3
+Training on: cuda
+
+vocab=100  chunks=1218867  batch=128  epochs=3
+
+[fresh] no checkpoint, starting from scratch
+
+epoch   0 | loss 0.0183
+epoch   1 | loss 0.0120
+epoch   2 | loss 0.0166
+
+[done] 13:14:09  elapsed 396.1s  (6.60 min)

@@ -1,0 +1,12 @@
+[start] 12:50:24  config={'d_model': 128, 'num_heads': 4, 'num_layers': 2}  epochs=3
+Training on: cuda
+
+vocab=100  chunks=1218963  batch=256  epochs=3
+
+[resume] loaded gpt_moby.pt (epoch 1, config={'d_model': 128, 'num_heads': 4, 'num_layers': 2})
+
+epoch   1 | loss 0.0592
+epoch   2 | loss 0.0505
+epoch   3 | loss 0.0562
+
+[done] 12:52:10  elapsed 105.7s  (1.76 min)

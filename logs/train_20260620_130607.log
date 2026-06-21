@@ -1,0 +1,8 @@
+[start] 13:06:08  config={'block_size': 128, 'd_model': 128, 'num_heads': 4, 'num_layers': 2}  epochs=3
+Training on: cuda
+
+vocab=100  chunks=1218867  batch=128  epochs=3
+
+[config-changed] old gpt_moby.pt (d128) backed up -> gpt_moby_d128.pt
+                 new config {'block_size': 128, 'd_model': 128, 'num_heads': 4, 'num_layers': 2} -> fresh start
+

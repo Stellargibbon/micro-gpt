@@ -3,3 +3,9 @@ __pycache__/
 *.pyo
 .venv/
 .ipynb_checkpoints/
+
+# regenerable corpus data (rebuild with: python data/build_corpus.py)
+data/*.txt
+
+# training safety marker — never commit an armed state
+ARMED
