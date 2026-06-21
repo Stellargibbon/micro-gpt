@@ -1,5 +1,5 @@
 """
-b4_block.py — Brick 2. CLOSED-BOOK REBUILD.
+b4_block.py — Brick 4. CLOSED-BOOK REBUILD.
 
 The Goal:
 Wire Multi-Head Attention and Feed-Forward together with the two most 

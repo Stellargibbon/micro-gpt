@@ -1,5 +1,5 @@
 """
-b6_model.py — Brick 3. CLOSED-BOOK REBUILD. THE ASSEMBLY.
+b6_model.py — Brick 6. CLOSED-BOOK REBUILD. THE ASSEMBLY.
 
 The Goal:
 Tie all five bricks into one engine. Map token ids -> vectors, inject
@@ -56,11 +56,11 @@ class GPT(nn.Module):
         # 2. pass x through pos_enc              -> [B, T, d_model]
         x = self.pos_enc(x)
         # 3. loop: feed x through each block in self.blocks, reassigning x
-        # (write the for-loop here)
-        # 4. pass x through self.norm
         for block in self.blocks:
             x = block(x)
-        x = self.norm(x)        # 5. pass x through self.head            -> [B, T, vocab_size]
+        # 4. pass x through self.norm
+        x = self.norm(x)
+        # 5. pass x through self.head           -> [B, T, vocab_size]
         logits = self.head(x)
         # 6. return the logits
         return logits

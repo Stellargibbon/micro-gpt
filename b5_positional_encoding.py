@@ -1,5 +1,5 @@
 """
-b5_positional_encoding.py — Component of b6_model.py (Brick 3). CLOSED-BOOK REBUILD.
+b5_positional_encoding.py — Brick 5. CLOSED-BOOK REBUILD.
 
 The Goal:
 Inject absolute positional information into token embeddings so the 
@@ -9,8 +9,8 @@ The Mechanics (Original sine/cosine version):
 1. Create matrix pe [max_len, d_model]
 2. Even indices 2i: sin(pos / 10000^(2i/d_model))
 3. Odd indices 2i+1: cos(pos / 10000^(2i/d_model))
-2. Register as buffer (no grads, moves with .to(device))
-3. forward: add pe[:T] to x, apply dropout
+4. Register as buffer (no grads, moves with .to(device))
+5. forward: add pe[:T] to x, apply dropout
 """
 
 import torch

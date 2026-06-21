@@ -273,3 +273,18 @@ python b9_generate.py
 5. **Test the property, not the output.** The causal-mask test checks the
    *invariant* (future can't affect past), so it catches the leak regardless of
    the specific numbers.
+
+---
+
+## Credits
+
+The transformer logic — attention, multi-head reshape, feed-forward, the
+Add & Norm block, positional encoding, the model assembly, the data pipeline,
+training loop, and generation — was written closed-book, by hand, brick by
+brick. That was the whole point of the project.
+
+Pair-programmed with **Hermes Agent** (Nous Research), which set up the
+environment and venv, wrote the per-brick test harnesses and the causal-mask
+regression test, helped hunt the target-leak bug, and built the sweep harness
+and write-up. The scaffolding and the catch-the-bug tooling were the agent's;
+the logic in the class bodies was typed from memory.
