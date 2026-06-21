@@ -188,12 +188,24 @@ single final-step value). Lower is better.
 
 (128 is the shared baseline across all three rows.)
 
+Depth was swept separately (2 / 3 / 4 layers, baseline = 2):
+
+| Knob | 2 | 3 | 4 | Loss span | tok/s (2 → 4) |
+|------|------|------|------|-----------|---------------|
+| **layers** | 1.640 | 1.536 | **1.521** | 0.12 | 1.01M → 0.55M |
+
 ### What we learned (and what got falsified)
 
 **Capacity (d_model) is the dominant lever — by far.** Widening 64→256 cut loss
 by 0.50, more than 4× the effect of any other knob, and monotonically (no
 overfit yet on 8M chars). But it's the most expensive: throughput more than
 halved (1.32M → 0.56M tok/s) because every token does more work.
+
+**Depth (layers) helps, but front-loads then plateaus.** Going 2→3 layers
+dropped loss 0.104 — a real gain. But 3→4 dropped only 0.015, almost nothing,
+for a 23% throughput hit (717K → 550K tok/s). Textbook diminishing returns: the
+3rd layer pulled weight, the 4th was mostly dead cost. This tiny model saturates
+on depth around 3 layers.
 
 **Batch size is a near-free win at this scale.** Bigger batch gave *both* lower
 loss (more tokens seen in a fixed step budget) *and* higher throughput (big
@@ -204,9 +216,10 @@ expected longer context to help meaningfully. It didn't: 64→256 moved loss onl
 0.04 while throughput dropped 20% (the O(T²) attention cost is real and shows up
 in tok/s). At char-level on this data, context past 128 buys almost nothing.
 
-**Ranking for this model + data:** `d_model >> batch > block`. If you have a
-compute budget to spend, spend it on width first, batch second, and don't waste
-it on context length.
+**Ranking for this model + data:** `d_model >> layers ≈ batch > block`. Width is
+the bottleneck — spend compute there first. Depth gives a real but fast-
+saturating return (stop at 3 layers here). Batch is a free win. Context length
+is the one knob to leave alone.
 
 ### Reproduce
 

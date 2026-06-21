@@ -124,7 +124,7 @@ def run(cfg, knob_label, value_label, steps=STEPS, seed=SEED):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--knob", choices=["d_model", "block", "batch"],
+    ap.add_argument("--knob", choices=["d_model", "block", "batch", "layers"],
                     help="which hyperparameter to vary")
     ap.add_argument("--value", type=int, help="value for that knob")
     ap.add_argument("--baseline", action="store_true",
