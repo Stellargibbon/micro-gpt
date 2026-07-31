@@ -1,5 +1,5 @@
 """
-b9_generate.py — Brick 9. Autoregressive text generation.
+b9_generate.py - Brick 9. Autoregressive text generation.
 
 Loads the saved checkpoint if it exists (no retraining), else trains first.
 Feed a seed, predict next char, append, repeat.

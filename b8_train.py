@@ -1,10 +1,10 @@
 """
-b8_train.py — Brick 8. The training loop. Resumable + timed.
+b8_train.py - Brick 8. The training loop. Resumable + timed.
 
 Loads gpt_corpus.pt if it matches the current config (continues training across
 sessions, preserving Adam's momentum). If the config changed (e.g. d_model
 bumped 64 -> 128), the old checkpoint can't be loaded, so it's backed up and
-training starts fresh — no crash. Tuning BLOCK_SIZE / BATCH_SIZE / D_MODEL /
+training starts fresh - no crash. Tuning BLOCK_SIZE / BATCH_SIZE / D_MODEL /
 NUM_LAYERS / LR / EPOCHS across sessions just works; tuning them so the shape
 changes triggers a clean restart.
 

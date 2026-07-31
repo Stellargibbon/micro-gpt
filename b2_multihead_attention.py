@@ -1,9 +1,5 @@
 """
-b2_multihead_attention.py — Brick 2 (the real one). CLOSED-BOOK REBUILD.
-
-RULE (same as attention.py): I type the MultiHeadAttention class from my head.
-Syntax lookup allowed. Logic autofill OFF. The agent set up this scaffold +
-the test harness and will catch typos — it does NOT hand me the line.
+b2_multihead_attention.py - Brick 2 (the real one).
 
 WHY THIS BRICK MATTERS:
 Single-head attention (attention.py) gives ONE view of the sequence. Multi-head
@@ -68,15 +64,15 @@ class MultiHeadAttention(nn.Module):
         # 5. Scale
         scores = scores / (self.d_head ** 0.5)
 
-        # === CAUSAL MASK (the rep — you fill these two blanks) ===
+        # === CAUSAL MASK (the rep - you fill these two blanks) ===
         # position t must attend only to positions 0..t. block the future.
         # shape of mask: [T, T].  1 = allowed (lower triangle), 0 = blocked (strict upper)
-        # hints you may reach for: torch.tril, torch.ones — register a buffer, or build per-call from T
+        # hints you may reach for: torch.tril, torch.ones - register a buffer, or build per-call from T
         # then push blocked entries of `scores` to -inf BEFORE softmax so they get zeroed out
         # (masked_fill takes the mask + a fill value)
 
         mask = torch.tril(torch.ones(T, T, device=x.device))
-        # (broadcasting handles the [B, num_heads, T, T] scores — mask is [T,T], broadcasts to last 2 dims)
+        # (broadcasting handles the [B, num_heads, T, T] scores - mask is [T,T], broadcasts to last 2 dims)
         scores = scores.masked_fill(mask == 0, float("-inf"))
 
         # === end rep ===
@@ -95,7 +91,7 @@ class MultiHeadAttention(nn.Module):
 
 
 # ==========================================================================
-# TEST HARNESS — written by Hermes Agent. Just run it; it tells you if it works.
+# TEST HARNESS - written by Hermes Agent. Just run it; it tells you if it works.
 #   .venv/bin/python b2_multihead_attention.py
 # ==========================================================================
 if __name__ == "__main__":
@@ -111,7 +107,7 @@ if __name__ == "__main__":
     out = attn(x)
 
     # --- shape check ---
-    assert out is not None, "forward() returned None — did you fill it in?"
+    assert out is not None, "forward() returned None - did you fill it in?"
     print("output shape:   ", tuple(out.shape), "(expect (4, 10, 16))")
     assert out.shape == x.shape, f"shape mismatch: {out.shape} vs {x.shape}"
 
@@ -121,13 +117,13 @@ if __name__ == "__main__":
     loss = out.sum()
     loss.backward()
     assert x.grad is not None, "FAIL: no gradient reached x"
-    assert hasattr(attn, "W_o"), "FAIL: no W_o projection — heads never got mixed back"
-    assert attn.W_o.weight.grad is not None, "FAIL: W_o got no gradient — is it wired into forward()?"
+    assert hasattr(attn, "W_o"), "FAIL: no W_o projection - heads never got mixed back"
+    assert attn.W_o.weight.grad is not None, "FAIL: W_o got no gradient - is it wired into forward()?"
 
     # --- divisibility guard check ---
     try:
         bad = MultiHeadAttention(d_model=16, num_heads=5)
-        print("\nWARN: d_model=16 not divisible by 5 heads but no assert fired — add the guard.")
+        print("\nWARN: d_model=16 not divisible by 5 heads but no assert fired - add the guard.")
     except AssertionError:
         print("divisibility guard: [PASS]")
 

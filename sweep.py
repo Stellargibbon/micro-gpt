@@ -1,5 +1,5 @@
 """
-sweep.py — controlled one-knob-at-a-time hyperparameter sweep.
+sweep.py - controlled one-knob-at-a-time hyperparameter sweep.
 
 Designed for short between-task chunks: each run is a FIXED step budget
 (~1-2 min), not a full epoch, so every run takes about the same wall-time and
@@ -7,9 +7,9 @@ the ONLY thing that varies is the one knob you're testing. Fixed seed =
 reproducible = the comparison is honest.
 
 Reuses the keystone bricks (b6 GPT, b7 CharDataset). Does NOT touch b8/b9 and
-does NOT save weights — we only care about the loss number and throughput.
+does NOT save weights - we only care about the loss number and throughput.
 
-Usage (with the venv active — see README Setup):
+Usage (with the venv active - see README Setup):
     python sweep.py --knob d_model --value 256
     python sweep.py --knob block   --value 64
     python sweep.py --knob batch   --value 256
@@ -44,8 +44,8 @@ DEFAULTS = {
     "layers": 2,
     "lr": 3e-4,
 }
-STEPS = 4000   # fixed step budget — keeps every run ~1-2 min and comparable
-SEED = 0       # fixed seed — reproducible, so the knob is the only variable
+STEPS = 4000   # fixed step budget - keeps every run ~1-2 min and comparable
+SEED = 0       # fixed seed - reproducible, so the knob is the only variable
 
 
 def load_text():
@@ -128,7 +128,7 @@ def main():
                     help="which hyperparameter to vary")
     ap.add_argument("--value", type=int, help="value for that knob")
     ap.add_argument("--baseline", action="store_true",
-                    help="run the control (all defaults) — establishes the reference line")
+                    help="run the control (all defaults) - establishes the reference line")
     ap.add_argument("--steps", type=int, default=STEPS)
     ap.add_argument("--seed", type=int, default=SEED)
     args = ap.parse_args()

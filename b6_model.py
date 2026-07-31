@@ -1,5 +1,5 @@
 """
-b6_model.py — Brick 6. CLOSED-BOOK REBUILD. THE ASSEMBLY.
+b6_model.py - Brick 6. THE ASSEMBLY.
 
 The Goal:
 Tie all five bricks into one engine. Map token ids -> vectors, inject
@@ -67,7 +67,7 @@ class GPT(nn.Module):
 
 
 # ==========================================================================
-# TEST HARNESS — written by Hermes Agent. Just run it; it tells you if it works.
+# TEST HARNESS - written by Hermes Agent. Just run it; it tells you if it works.
 # ==========================================================================
 if __name__ == "__main__":
     torch.manual_seed(0)

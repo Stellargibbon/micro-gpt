@@ -1,11 +1,11 @@
 """
-test_causal_mask.py — the causality test.
+test_causal_mask.py - the causality test.
 
 If the causal mask is correct, changing the input at positions t+1..T-1
 must NOT change the output at positions 0..t. Position t can only see
 positions 0..t (past + self), never the future.
 
-If this FAILS, the mask is missing or wrong — and training is hollow
+If this FAILS, the mask is missing or wrong - and training is hollow
 (the model is peeking at its own answer). Don't train until it passes.
 """
 import torch
@@ -36,9 +36,9 @@ def main():
             break
 
     if ok:
-        print("PASS: causal mask holds — output[t] is independent of input[t+1:]. safe to train.")
+        print("PASS: causal mask holds - output[t] is independent of input[t+1:]. safe to train.")
     else:
-        print("FAIL: future leaks into past — mask is missing or broken. training would be hollow.")
+        print("FAIL: future leaks into past - mask is missing or broken. training would be hollow.")
 
 
 if __name__ == "__main__":

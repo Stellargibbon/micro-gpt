@@ -1,5 +1,5 @@
 """
-b5_positional_encoding.py — Brick 5. CLOSED-BOOK REBUILD.
+b5_positional_encoding.py - Brick 5.
 
 The Goal:
 Inject absolute positional information into token embeddings so the 
@@ -43,7 +43,7 @@ class PositionalEncoding(nn.Module):
 
 
 # ==========================================================================
-# TEST HARNESS — written by Hermes Agent. Just run it; it tells you if it works.
+# TEST HARNESS - written by Hermes Agent. Just run it; it tells you if it works.
 # ==========================================================================
 if __name__ == "__main__":
     torch.manual_seed(0)

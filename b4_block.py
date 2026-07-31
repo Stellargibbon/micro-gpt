@@ -1,5 +1,5 @@
 """
-b4_block.py — Brick 4. CLOSED-BOOK REBUILD.
+b4_block.py - Brick 4.
 
 The Goal:
 Wire Multi-Head Attention and Feed-Forward together with the two most 
@@ -34,7 +34,7 @@ class TransformerBlock(nn.Module):
 
 
 # ==========================================================================
-# TEST HARNESS — written by Hermes Agent. Just run it; it tells you if it works.
+# TEST HARNESS - written by Hermes Agent. Just run it; it tells you if it works.
 # ==========================================================================
 if __name__ == "__main__":
     torch.manual_seed(0)

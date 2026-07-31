@@ -4,6 +4,6 @@
 # This was developed against a CUDA 12.4 build on an RTX 3070:
 #     torch==2.6.0+cu124
 # Plain `pip install torch` gives you the default build for your platform
-# (CPU-only if you have no CUDA GPU) — that is fine; the code runs on CPU too,
+# (CPU-only if you have no CUDA GPU) - that is fine; the code runs on CPU too,
 # just slower. For a specific CUDA/CPU wheel, see https://pytorch.org/get-started/locally/
 torch>=2.6

@@ -1,11 +1,5 @@
 """
-b1_attention.py — Brick 1 of the keystone. CLOSED-BOOK REBUILD.
-
-RULE: I type the SelfAttention class from my head. Syntax lookup allowed,
-no peeking at my earlier scratch implementations of attention.
-
-The scaffold below (imports, test harness, shape checks) is set up for me.
-My job: fill in the class body. The test at the bottom tells me if it works.
+b1_attention.py - Brick 1 of the keystone.
 
 TARGET shape journey (this IS the algorithm):
     x[4, 10, 16]  ->  Q,K,V[4,10,16]  ->  scores[4,10,10]  ->  softmax
@@ -46,7 +40,7 @@ class SelfAttention(nn.Module):
 
 
 # ==========================================================================
-# TEST HARNESS (set up for me — just run it; this is how I know it works)
+# TEST HARNESS - written by Hermes Agent. Just run it; it tells you if it works.
 # ==========================================================================
 if __name__ == "__main__":
     torch.manual_seed(0)
@@ -61,7 +55,7 @@ if __name__ == "__main__":
     out = attn(x)
 
     # --- shape checks ---
-    assert out is not None, "forward() returned None — did you fill it in?"
+    assert out is not None, "forward() returned None - did you fill it in?"
     print("output shape:   ", tuple(out.shape), "(expect (4, 10, 16))")
     assert out.shape == x.shape, f"shape mismatch: {out.shape} vs {x.shape}"
     print("\nPASS: shapes flow, attention runs on", device)

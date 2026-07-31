@@ -1,12 +1,12 @@
 # micro-GPT
 
 A character-level GPT built from scratch, brick by brick, on a single RTX 3070.
-No `nn.Transformer`, no HuggingFace — every component (attention, multi-head,
+No `nn.Transformer`, no HuggingFace - every component (attention, multi-head,
 feed-forward, blocks, positional encoding, the model, the data pipeline, the
 training loop, generation) written and tested in isolation.
 
 The goal was never a good language model. It was to understand a transformer
-deeply enough to build one that *actually works* — and to catch it when it
+deeply enough to build one that *actually works* - and to catch it when it
 doesn't.
 
 ---
@@ -56,7 +56,7 @@ signature of a **target leak**.
 ### Root cause
 
 Attention had **no causal mask**. Every position could attend to every other
-position — including the future. But the training target for position `t` is
+position - including the future. But the training target for position `t` is
 literally the input token at position `t+1`:
 
 ```
@@ -66,7 +66,7 @@ target[t] = input[t+1]
 So the model learned the trivial cheat: *look one step ahead and copy the
 answer.* Training loss collapsed toward zero because the answer was sitting
 right there in the inputs. At generation time there is no future to copy from,
-so the cheat vanished and the model fell apart — repeating the last seen
+so the cheat vanished and the model fell apart - repeating the last seen
 character forever.
 
 This is the single thing that separates a GPT (causal, generates) from BERT
@@ -94,7 +94,7 @@ leaks into the past, it fails.
 
 ```
 $ python test_causal_mask.py
-PASS: causal mask holds — output[t] is independent of input[t+1:]. safe to train.
+PASS: causal mask holds - output[t] is independent of input[t+1:]. safe to train.
 ```
 
 Run this before trusting any training number.
@@ -103,10 +103,10 @@ Run this before trusting any training number.
 
 ## Honest results
 
-Once the mask was in, the loss told the truth — much higher, because the model
+Once the mask was in, the loss was much higher, because the model
 could no longer cheat:
 
-### Run 1 — Moby-Dick only (1.2M chars, vocab 100)
+### Run 1 - Moby-Dick only (1.2M chars, vocab 100)
 
 ```
 epoch 0 | loss 1.5353
@@ -115,14 +115,14 @@ epoch 2 | loss 1.4219      (7.3 min, 3 epochs)
 ```
 
 Generation:
-> *to be summing should neck on this things may in his strandings—he Captain
+> *to be summing should neck on this things may in his strandings-he Captain
 > which him was the White Whale hands of Ahab most some Nantuckets were the
 > vessed the cabin-coakes than the first some of whales the*
 
-Real English. Real Moby-Dick vocabulary — *White Whale, Ahab, Nantucket,
+Real English. Real Moby-Dick vocabulary - *White Whale, Ahab, Nantucket,
 cabin, whales.* The model learned the book's world.
 
-### Run 2 — 9-book corpus (8.06M chars, vocab 128)
+### Run 2 - 9-book corpus (8.06M chars, vocab 128)
 
 A corpus of nine Project Gutenberg books (Moby-Dick, Pride and Prejudice,
 Huckleberry Finn, Frankenstein, Dracula, Alice in Wonderland, Sherlock Holmes,
@@ -137,7 +137,7 @@ Generation:
 > splendid, and the felt upon his view my little who had done had been allow
 > sparks, the same of the people, so that may be to entransho*
 
-No whale words — the vocabulary broadened to general English (*gracious,
+No whale words - the vocabulary broadened to general English (*gracious,
 splendid, the people, horse, story*), and the syntax visibly improved.
 
 **The takeaway:** the 9-book corpus reached a *lower* loss in **1 epoch** than
@@ -157,12 +157,12 @@ model further than more passes over the same small book. Data beat epochs.
 | Layers | 2 |
 | Learning rate | 3e-4 (Adam) |
 | Parameters | ~430K (429,696 at vocab 128) |
-| Hardware | 1× RTX 3070 (8GB), WSL2 |
+| Hardware | 1x RTX 3070 (8GB), WSL2 |
 
 ### Checkpoints
 
-- `gpt_moby.pt` — single-book baseline, 3 epochs, loss 1.42
-- `gpt_corpus.pt` — 9-book corpus, 1 epoch, loss 1.34 (the better model)
+- `gpt_moby.pt` - single-book baseline, 3 epochs, loss 1.42
+- `gpt_corpus.pt` - 9-book corpus, 1 epoch, loss 1.34 (the better model)
 
 Each checkpoint stores model weights, optimizer state, epoch, and config. The
 training loop resumes automatically if the config matches, and starts fresh
@@ -170,41 +170,41 @@ training loop resumes automatically if the config matches, and starts fresh
 
 ---
 
-## Hyperparameter sweep — measured results
+## Hyperparameter sweep - measured results
 
 A controlled one-knob-at-a-time sweep (`sweep.py`) on the fixed-mask model.
 Every run: **4000 steps, fixed seed 0**, all hyperparameters held constant
 except the one being tested. Same steps + same seed means the only variable is
-the knob — an honest A/B. Fixed step budget (not full epochs) keeps runs
+the knob - an honest A/B. Fixed step budget (not full epochs) keeps runs
 comparable and short (~30-160s each on the RTX 3070).
 
-Metric is `avg_last100` (mean loss over the final 100 steps — less noisy than a
+Metric is `avg_last100` (mean loss over the final 100 steps - less noisy than a
 single final-step value). Lower is better.
 
-| Knob | 64 | 128 | 256 | Loss span | tok/s (64 → 256) |
+| Knob | 64 | 128 | 256 | Loss span | tok/s (64 -> 256) |
 |------|------|------|------|-----------|------------------|
-| **d_model** | 1.947 | 1.640 | **1.448** | **0.50** | 1.32M → 0.56M |
-| **batch** | 1.698 | 1.640 | **1.594** | 0.10 | 0.93M → 1.07M |
-| **block** | 1.671 | 1.640 | 1.631 | 0.04 | 1.00M → 0.81M |
+| **d_model** | 1.947 | 1.640 | **1.448** | **0.50** | 1.32M -> 0.56M |
+| **batch** | 1.698 | 1.640 | **1.594** | 0.10 | 0.93M -> 1.07M |
+| **block** | 1.671 | 1.640 | 1.631 | 0.04 | 1.00M -> 0.81M |
 
 (128 is the shared baseline across all three rows.)
 
 Depth was swept separately (2 / 3 / 4 layers, baseline = 2):
 
-| Knob | 2 | 3 | 4 | Loss span | tok/s (2 → 4) |
+| Knob | 2 | 3 | 4 | Loss span | tok/s (2 -> 4) |
 |------|------|------|------|-----------|---------------|
-| **layers** | 1.640 | 1.536 | **1.521** | 0.12 | 1.01M → 0.55M |
+| **layers** | 1.640 | 1.536 | **1.521** | 0.12 | 1.01M -> 0.55M |
 
 ### What we learned (and what got falsified)
 
-**Capacity (d_model) is the dominant lever — by far.** Widening 64→256 cut loss
-by 0.50, more than 4× the effect of any other knob, and monotonically (no
+**Capacity (d_model) is the dominant lever - by far.** Widening 64->256 cut loss
+by 0.50, more than 4x the effect of any other knob, and monotonically (no
 overfit yet on 8M chars). But it's the most expensive: throughput more than
-halved (1.32M → 0.56M tok/s) because every token does more work.
+halved (1.32M -> 0.56M tok/s) because every token does more work.
 
-**Depth (layers) helps, but front-loads then plateaus.** Going 2→3 layers
-dropped loss 0.104 — a real gain. But 3→4 dropped only 0.015, almost nothing,
-for a 23% throughput hit (717K → 550K tok/s). Textbook diminishing returns: the
+**Depth (layers) helps, but front-loads then plateaus.** Going 2->3 layers
+dropped loss 0.104 - a real gain. But 3->4 dropped only 0.015, almost nothing,
+for a 23% throughput hit (717K -> 550K tok/s). Textbook diminishing returns: the
 3rd layer pulled weight, the 4th was mostly dead cost. This tiny model saturates
 on depth around 3 layers.
 
@@ -212,13 +212,13 @@ on depth around 3 layers.
 loss (more tokens seen in a fixed step budget) *and* higher throughput (big
 batches use the GPU better). 256 was best on both axes.
 
-**Context length (block) barely mattered — this falsified our intuition.** We
-expected longer context to help meaningfully. It didn't: 64→256 moved loss only
-0.04 while throughput dropped 20% (the O(T²) attention cost is real and shows up
+**Context length (block) barely mattered - this falsified our intuition.** We
+expected longer context to help meaningfully. It didn't: 64->256 moved loss only
+0.04 while throughput dropped 20% (the O(T^2) attention cost is real and shows up
 in tok/s). At char-level on this data, context past 128 buys almost nothing.
 
-**Ranking for this model + data:** `d_model >> layers ≈ batch > block`. Width is
-the bottleneck — spend compute there first. Depth gives a real but fast-
+**Ranking for this model + data:** `d_model >> layers ~ batch > block`. Width is
+the bottleneck - spend compute there first. Depth gives a real but fast-
 saturating return (stop at 3 layers here). Batch is a free win. Context length
 is the one knob to leave alone.
 
@@ -234,7 +234,7 @@ column -s, -t logs/sweep.csv               # view the table
 ### Caveats (honest limits of this sweep)
 
 - Fixed 4000-step budget, not converged. These are *early-training* slopes, not
-  final losses — a knob that helps early could plateau differently. Good enough
+  final losses - a knob that helps early could plateau differently. Good enough
   to rank the levers, not to claim final numbers.
 - Single seed. No error bars; small differences (especially block's 0.04) could
   be noise. d_model's 0.50 gap is far too large to be noise.
@@ -257,7 +257,7 @@ pip install -r requirements.txt
 ```
 
 All commands below assume this venv is active (so `python` resolves to
-`.venv/bin/python`). A CUDA GPU is optional — the code falls back to CPU,
+`.venv/bin/python`). A CUDA GPU is optional - the code falls back to CPU,
 just slower.
 
 ## Running it
@@ -284,7 +284,7 @@ python b9_generate.py
    on a tiny model meant a leak, not genius.
 2. **Generation is ground truth.** The loss number lied; the `eeee` output
    told the truth. Always look at samples.
-3. **Causality is the hard part.** It's not math — it's a constraint about
+3. **Causality is the hard part.** It's not math - it's a constraint about
    time bolted onto the math. The mask is what makes a GPT a generator instead
    of a reader.
 4. **Data breadth beats extra epochs** at this scale. 9 books once > 1 book
@@ -297,9 +297,9 @@ python b9_generate.py
 
 ## Credits
 
-The transformer logic — attention, multi-head reshape, feed-forward, the
+The transformer logic - attention, multi-head reshape, feed-forward, the
 Add & Norm block, positional encoding, the model assembly, the data pipeline,
-training loop, and generation — was written closed-book, by hand, brick by
+training loop, and generation - was written closed-book, by hand, brick by
 brick. That was the whole point of the project.
 
 Pair-programmed with **Hermes Agent** (Nous Research), which set up the

@@ -1,5 +1,5 @@
 """
-b3_feed_forward.py — Brick 3. CLOSED-BOOK REBUILD.
+b3_feed_forward.py - Brick 3.
 
 The Goal:
 Take the output of the Multi-Head Attention block (shape [B, T, d_model]) 
@@ -29,7 +29,7 @@ class FeedForward(nn.Module):
 
 
 # ==========================================================================
-# TEST HARNESS — written by Hermes Agent. Just run it; it tells you if it works.
+# TEST HARNESS - written by Hermes Agent. Just run it; it tells you if it works.
 # ==========================================================================
 if __name__ == "__main__":
     torch.manual_seed(0)

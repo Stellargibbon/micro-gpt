@@ -1,5 +1,5 @@
 """
-b7_data.py — Brick 7. CLOSED-BOOK REBUILD.
+b7_data.py - Brick 7.
 
 The Goal:
 Wrap the text data into a PyTorch Dataset that the training loop can feed
@@ -51,7 +51,7 @@ class CharDataset(Dataset):
 
 
 # ==========================================================================
-# TEST HARNESS — written by Hermes Agent. Just run it; it tells you if it works.
+# TEST HARNESS - written by Hermes Agent. Just run it; it tells you if it works.
 # ==========================================================================
 if __name__ == "__main__":
     torch.manual_seed(0)

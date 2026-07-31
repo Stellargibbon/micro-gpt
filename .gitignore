@@ -7,13 +7,13 @@ __pycache__/
 # regenerable corpus data (rebuild with: python data/build_corpus.py)
 data/*.txt
 
-# trained weights — regenerable via b8_train.py; kept out of the public repo to stay lean
+# trained weights - regenerable via b8_train.py; kept out of the public repo to stay lean
 *.pt
 
-# personal strategy/learning notes — local only, not public
+# personal strategy/learning notes - local only, not public
 BUILD_MAP.md
 OPTIMIZATION_BACKLOG.md
 SWEEP_PLAN.md
 
-# training safety marker — never commit an armed state
+# training safety marker - never commit an armed state
 ARMED

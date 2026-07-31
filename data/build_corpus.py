@@ -1,5 +1,5 @@
 """
-build_corpus.py — download a batch of Project Gutenberg books, strip the
+build_corpus.py - download a batch of Project Gutenberg books, strip the
 boilerplate, concatenate into one corpus file. Run once: it caches each book
 so re-running only fetches what's missing. Point b8 at `corpus.txt`.
 """
