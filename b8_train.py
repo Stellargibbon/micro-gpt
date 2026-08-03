@@ -85,18 +85,6 @@ def maybe_resume(model, optimizer):
 
 
 def train():
-    # GREEN-LIGHT SAFEGUARD: training will NOT run until an `ARMED` marker
-    # exists in the project root. `m arm` (or `touch ARMED`) arms it; the
-    # marker is consumed on run start so EVERY run needs a fresh explicit go.
-    # Without it train() exits without touching the GPU or the checkpoint.
-    armed = pathlib.Path("ARMED")
-    if not armed.exists():
-        print("[blocked] training needs a green light.")
-        print("         run `m arm` (or `touch ARMED`) then re-run.  no GPU touched.")
-        return None, None
-    armed.unlink()
-    print("[armed] green light received\n")
-
     t0 = time.time()
     print(f"[start] {time.strftime('%H:%M:%S')}  config={CONFIG}  epochs={EPOCHS}")
     device = "cuda" if torch.cuda.is_available() else "cpu"

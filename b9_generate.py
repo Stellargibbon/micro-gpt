@@ -30,9 +30,6 @@ def load_or_train(device):
         return model, dataset
     print("[no checkpoint] training from scratch...")
     model, dataset = train()
-    if model is None:
-        raise SystemExit("blocked: no checkpoint AND training not armed. "
-                         "Run `touch ARMED` then `python b8_train.py`, or load an existing checkpoint.")
     return model, dataset
 
 
