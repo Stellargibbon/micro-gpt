@@ -15,8 +15,8 @@ For each sub-layer, the flow is:
 
 import torch
 import torch.nn as nn
-from b2_multihead_attention import MultiHeadAttention
-from b3_feed_forward import FeedForward
+from bricks.b2_multihead_attention import MultiHeadAttention
+from bricks.b3_feed_forward import FeedForward
 
 
 class TransformerBlock(nn.Module):

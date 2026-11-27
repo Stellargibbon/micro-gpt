@@ -18,15 +18,19 @@ count as done until its harness passes.
 
 | Brick | File | What it is |
 |-------|------|------------|
-| b1 | `b1_attention.py` | Single-head self-attention |
-| b2 | `b2_multihead_attention.py` | Multi-head attention **(+ causal mask)** |
-| b3 | `b3_feed_forward.py` | Position-wise feed-forward |
-| b4 | `b4_block.py` | Transformer block (Add & Norm) |
-| b5 | `b5_positional_encoding.py` | Sinusoidal positional encoding |
-| b6 | `b6_model.py` | The full GPT assembly |
-| b7 | `b7_data.py` | Char-level dataset, shifted (input, target) pairs |
-| b8 | `b8_train.py` | Resumable, timed training loop |
-| b9 | `b9_generate.py` | Autoregressive sampling |
+| b1 | `bricks/b1_attention.py` | Single-head self-attention |
+| b2 | `bricks/b2_multihead_attention.py` | Multi-head attention **(+ causal mask)** |
+| b3 | `bricks/b3_feed_forward.py` | Position-wise feed-forward |
+| b4 | `bricks/b4_block.py` | Transformer block (Add & Norm) |
+| b5 | `bricks/b5_positional_encoding.py` | Sinusoidal positional encoding |
+| b6 | `bricks/b6_model.py` | The full GPT assembly |
+| b7 | `bricks/b7_data.py` | Char-level dataset, shifted (input, target) pairs |
+| b8 | `bricks/b8_train.py` | Resumable, timed training loop |
+| b9 | `bricks/b9_generate.py` | Autoregressive sampling |
+
+All nine live in `bricks/` as a single importable package. Run modules with
+`python -m bricks.<name>` from the repo root (paths in the code are
+root-relative).
 
 ---
 
@@ -269,11 +273,11 @@ python data/build_corpus.py
 # verify causality before trusting any training run
 python test_causal_mask.py        # must print PASS
 
-# train
-python b8_train.py
+# train (run from the repo root)
+python -m bricks.b8_train
 
 # generate from the saved checkpoint
-python b9_generate.py
+python -m bricks.b9_generate
 ```
 
 ---

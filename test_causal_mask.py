@@ -9,7 +9,7 @@ If this FAILS, the mask is missing or wrong - and training is hollow
 (the model is peeking at its own answer). Don't train until it passes.
 """
 import torch
-from b2_multihead_attention import MultiHeadAttention
+from bricks.b2_multihead_attention import MultiHeadAttention
 
 
 def main():

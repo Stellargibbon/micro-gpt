@@ -12,15 +12,15 @@ temp = greedy-ish, higher temp = looser.
 import pathlib
 import torch
 
-from b8_train import train, BLOCK_SIZE, CKPT_PATH, D_MODEL, NUM_HEADS, NUM_LAYERS
-from b6_model import GPT
-from b7_data import CharDataset
+from bricks.b8_train import train, BLOCK_SIZE, CKPT_PATH, D_MODEL, NUM_HEADS, NUM_LAYERS
+from bricks.b6_model import GPT
+from bricks.b7_data import CharDataset
 
 
 def load_or_train(device):
     """Load the checkpoint if it exists, otherwise train a fresh model."""
     if pathlib.Path(CKPT_PATH).exists():
-        from b8_train import load_text
+        from bricks.b8_train import load_text
         dataset = CharDataset(load_text(), BLOCK_SIZE)
         model = GPT(vocab_size=dataset.vocab_size, d_model=D_MODEL,
                     num_heads=NUM_HEADS, num_layers=NUM_LAYERS).to(device)

@@ -28,8 +28,8 @@ import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
 
-from b6_model import GPT
-from b7_data import CharDataset
+from bricks.b6_model import GPT
+from bricks.b7_data import CharDataset
 
 HERE = pathlib.Path(__file__).parent
 DATA_FILE = HERE / "data" / "corpus.txt"

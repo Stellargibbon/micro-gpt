@@ -22,8 +22,8 @@ Two new mechanics:
 
 import torch
 import torch.nn as nn
-from b4_block import TransformerBlock
-from b5_positional_encoding import PositionalEncoding
+from bricks.b4_block import TransformerBlock
+from bricks.b5_positional_encoding import PositionalEncoding
 
 
 class GPT(nn.Module):
